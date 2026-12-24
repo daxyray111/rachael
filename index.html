@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ray's Special Love ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:linear-gradient(135deg,#41051f,#c2185b,#ff9ab8);font-family:Georgia,serif;display:flex;justify-content:center;align-items:center;padding:20px;overflow-x:hidden}
+.card{width:100%;max-width:460px;background:#fff0f5;border-radius:28px;padding:20px;text-align:center;box-shadow:0 0 40px #ffffff66;border:2px solid white;position:relative;z-index:2}
+#opening{padding:45px 10px}
+.big-heart{font-size:85px;animation:heartbeat 1.2s infinite;margin-bottom:20px}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+h1{color:#b01856;font-size:29px;margin-bottom:18px}
+#opening p{color:#8e174b;font-size:18px;line-height:1.7;margin-bottom:15px}
+.open-button{background:linear-gradient(45deg,#a80048,#ff6098);color:white;border:0;border-radius:40px;padding:16px 28px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:20px;box-shadow:0 5px 20px #e78aaa}
+#main{display:none}
+.subtitle{color:#a01850;margin-bottom:15px;font-style:italic}
+.photo{position:relative;width:100%;overflow:hidden;border-radius:20px;border:5px solid white;box-shadow:0 5px 20px #e69ab5;cursor:pointer;touch-action:manipulation;user-select:none}
+.photo img{display:block;width:100%;height:auto}
+.overlay{position:absolute;inset:0;background:#5c0027e6;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px;color:white;opacity:0;visibility:hidden;transition:opacity .6s}
+.overlay.show{opacity:1;visibility:visible}
+.overlay h2{color:#ffb6d0;font-size:29px;margin-bottom:20px}
+.overlay p{font-size:21px;line-height:1.7}
+.hint{color:#a01850;font-size:14px;margin:17px 0}
+.footer{color:#a01850;font-style:italic;margin-top:15px}
+.music-button{background:#b01856;color:white;border:0;border-radius:30px;padding:12px 22px;cursor:pointer;margin:8px;font-size:14px}
+.heart{position:fixed;bottom:-40px;z-index:10;pointer-events:none;animation:floatUp 5s linear forwards}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.rose{position:fixed;top:-40px;z-index:1;pointer-events:none;animation:falling 7s linear forwards}
+@keyframes falling{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@media(max-width:400px){.overlay h2{font-size:23px}.overlay p{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="opening">
+    <div class="big-heart">❤️</div>
+    <h1>Hey, My Special Person!</h1>
+    <p>Ray has something special to tell you...</p>
+    <p>A little message from her heart. Something you should never forget. 💕</p>
+    <button class="open-button" onclick="openCard()">OPEN MY HEART ❤️</button>
+  </div>
+  <div id="main">
+    <h1>To My Favourite Person ❤️</h1>
+    <p class="subtitle">A special surprise, made with love by Ray.</p>
+    <div class="photo" id="photo">
+      <img src="image.webp" alt="Our special memory">
+      <div class="overlay" id="overlay">
+        <h2>❤️ Ray Loves You ❤️</h2>
+        <p id="message">You are the only one for her.</p>
+      </div>
+    </div>
+    <p class="hint">💕 DOUBLE-TAP OUR PICTURE TO UNLOCK A SECRET 💕</p>
+    <button class="music-button" id="musicButton" onclick="toggleMusic()">🎵 Play Music</button>
+    <p class="footer">Forever and always, from Ray. ❤️</p>
+  </div>
+</div>
+
+<!-- Add your legally obtained MP3 file using this exact filename. -->
+<audio id="loveMusic" loop preload="auto">
+  <source src="perfect-ed-sheeran.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const messages = [
+"Ray loves you so much. You are the only one for her. ❤️",
+"You are her happiness, her peace and her favourite person. 💕",
+"If she had to choose again, she would still choose YOU. ❤️",
+"You are the smile behind her happiness and the love in her heart. 💋",
+"No matter what happens, you will always have a special place in her heart. ❤️",
+"You are not just someone she loves. You are someone she wants forever. 💍",
+"Ray wishes she could remind you every second how much you mean to her. ❤️",
+"Her heart has chosen you, and it keeps choosing you every single day. 💗",
+"You are her today, tomorrow and forever. ❤️",
+"If love had a face, she would see yours every time. 💕",
+"You are her favourite notification, her sweetest thought and her biggest blessing. ❤️",
+"One thing is certain: Ray loves you more than words can explain. 💖"
+];
+let currentMessage=0,lastTap=0;
+const music=document.getElementById("loveMusic");
+function openCard(){
+  document.getElementById("opening").style.display="none";
+  document.getElementById("main").style.display="block";
+  music.volume=0.5;
+  music.play().then(()=>{document.getElementById("musicButton").textContent="🔊 Pause Music";})
+    .catch(()=>{document.getElementById("musicButton").textContent="🎵 Play Music";});
+  createHearts();
+}
+function revealLove(){
+  document.getElementById("message").textContent=messages[currentMessage];
+  document.getElementById("overlay").classList.add("show");
+  currentMessage=(currentMessage+1)%messages.length;
+  createHearts();createRoses();
+}
+const photo=document.getElementById("photo");
+photo.addEventListener("dblclick",revealLove);
+photo.addEventListener("touchend",function(event){
+  const now=Date.now();
+  if(now-lastTap<350){event.preventDefault();revealLove();lastTap=0;}
+  else{lastTap=now;}
+},{passive:false});
+function createHearts(){
+  for(let i=0;i<15;i++){
+    const h=document.createElement("div");h.className="heart";
+    h.textContent=["❤️","💕","💗","💖","💘"][Math.floor(Math.random()*5)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(18+Math.random()*25)+"px";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);setTimeout(()=>h.remove(),6000);
+  }
+}
+function createRoses(){
+  for(let i=0;i<8;i++){
+    const r=document.createElement("div");r.className="rose";r.textContent="🌹";
+    r.style.left=Math.random()*100+"vw";r.style.fontSize="25px";
+    document.body.appendChild(r);setTimeout(()=>r.remove(),7000);
+  }
+}
+function toggleMusic(){
+  const button=document.getElementById("musicButton");
+  if(music.paused){
+    music.play().then(()=>{button.textContent="🔊 Pause Music";})
+      .catch(()=>{button.textContent="🎵 Add the MP3 file first";});
+  }else{music.pause();button.textContent="🎵 Play Music";}
+}
+</script>
+</body>
+</html>
