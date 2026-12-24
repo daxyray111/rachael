@@ -25,6 +25,8 @@ h1{color:#b01856;font-size:29px;margin-bottom:18px}
 .hint{color:#a01850;font-size:14px;margin:17px 0}
 .footer{color:#a01850;font-style:italic;margin-top:15px}
 .music-button{background:#b01856;color:white;border:0;border-radius:30px;padding:12px 22px;cursor:pointer;margin:8px;font-size:14px}
+.song{margin-top:4px;border-radius:16px;overflow:hidden;line-height:0}
+.song iframe{width:100%;height:220px;border:0}
 .heart{position:fixed;bottom:-40px;z-index:10;pointer-events:none;animation:floatUp 5s linear forwards}
 @keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 .rose{position:fixed;top:-40px;z-index:1;pointer-events:none;animation:falling 7s linear forwards}
@@ -52,15 +54,11 @@ h1{color:#b01856;font-size:29px;margin-bottom:18px}
       </div>
     </div>
     <p class="hint">💕 DOUBLE-TAP OUR PICTURE TO UNLOCK A SECRET 💕</p>
+    <div class="song"><div id="songPlayer"></div></div>
     <button class="music-button" id="musicButton" onclick="toggleMusic()">🎵 Play Music</button>
     <p class="footer">Forever and always, from Ray. ❤️</p>
   </div>
 </div>
-
-<!-- Add your legally obtained MP3 file using this exact filename. -->
-<audio id="loveMusic" loop preload="auto">
-  <source src="perfect-ed-sheeran.mp3" type="audio/mpeg">
-</audio>
 
 <script>
 const messages = [
@@ -78,13 +76,30 @@ const messages = [
 "One thing is certain: Ray loves you more than words can explain. 💖"
 ];
 let currentMessage=0,lastTap=0;
-const music=document.getElementById("loveMusic");
+// "Perfect" plays through YouTube's own player (official video).
+const SONG_ID="2Vv-BfVoq4g";
+let player,playerReady=false,wantsSong=false;
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player("songPlayer",{
+    videoId:SONG_ID,
+    playerVars:{playsinline:1,loop:1,playlist:SONG_ID,rel:0},
+    events:{
+      onReady:()=>{playerReady=true;player.setVolume(50);if(wantsSong)player.playVideo();},
+      onStateChange:(e)=>{
+        document.getElementById("musicButton").textContent=
+          e.data===YT.PlayerState.PLAYING?"🔊 Pause Music":"🎵 Play Music";
+      }
+    }
+  });
+}
+function playSong(){
+  wantsSong=true;
+  if(playerReady)player.playVideo();
+}
 function openCard(){
   document.getElementById("opening").style.display="none";
   document.getElementById("main").style.display="block";
-  music.volume=0.5;
-  music.play().then(()=>{document.getElementById("musicButton").textContent="🔊 Pause Music";})
-    .catch(()=>{document.getElementById("musicButton").textContent="🎵 Play Music";});
+  playSong();
   createHearts();
 }
 function revealLove(){
@@ -118,12 +133,11 @@ function createRoses(){
   }
 }
 function toggleMusic(){
-  const button=document.getElementById("musicButton");
-  if(music.paused){
-    music.play().then(()=>{button.textContent="🔊 Pause Music";})
-      .catch(()=>{button.textContent="🎵 Add the MP3 file first";});
-  }else{music.pause();button.textContent="🎵 Play Music";}
+  if(playerReady&&player.getPlayerState()===YT.PlayerState.PLAYING){
+    wantsSong=false;player.pauseVideo();
+  }else{playSong();}
 }
 </script>
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
