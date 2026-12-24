@@ -23,9 +23,8 @@ DEPLOY USING GITHUB (recommended)
 Railway can build this project using the included Dockerfile. The app listens on the PORT environment variable provided by Railway.
 
 MUSIC
-The copyrighted recording is not bundled. If you have a copy you are legally allowed to use, add it to this same folder/repository as:
-perfect-ed-sheeran.mp3
-The website will then load it automatically. Without the MP3, the card and photo still work; music playback will not.
+"Perfect" plays through the official YouTube video embedded in the card.
+No audio file is needed.
 
 IMPORTANT
 Keep index.html and image.webp in the repository root. Do not upload only the ZIP file to a GitHub repository; extract it and upload the files inside.
