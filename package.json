@@ -1,0 +1,12 @@
+{
+  "name": "ray-love-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ray's romantic interactive love card",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
