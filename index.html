@@ -7,31 +7,30 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;background:linear-gradient(135deg,#41051f,#c2185b,#ff9ab8);font-family:Georgia,serif;display:flex;justify-content:center;align-items:center;padding:20px;overflow-x:hidden}
-.card{width:100%;max-width:460px;background:#fff0f5;border-radius:28px;padding:20px;text-align:center;box-shadow:0 0 40px #ffffff66;border:2px solid white;position:relative;z-index:2}
-#opening{padding:45px 10px}
-.big-heart{font-size:85px;animation:heartbeat 1.2s infinite;margin-bottom:20px}
+.card{width:100%;max-width:320px;background:#fff0f5;border-radius:22px;padding:14px;text-align:center;box-shadow:0 0 40px #ffffff66;border:2px solid white;position:relative;z-index:2}
+#opening{padding:22px 6px}
+.big-heart{font-size:56px;animation:heartbeat 1.2s infinite;margin-bottom:12px}
 @keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
-h1{color:#b01856;font-size:29px;margin-bottom:18px}
-#opening p{color:#8e174b;font-size:18px;line-height:1.7;margin-bottom:15px}
-.open-button{background:linear-gradient(45deg,#a80048,#ff6098);color:white;border:0;border-radius:40px;padding:16px 28px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:20px;box-shadow:0 5px 20px #e78aaa}
+h1{color:#b01856;font-size:21px;margin-bottom:10px}
+#opening p{color:#8e174b;font-size:15px;line-height:1.5;margin-bottom:10px}
+.open-button{background:linear-gradient(45deg,#a80048,#ff6098);color:white;border:0;border-radius:40px;padding:12px 22px;font-size:14px;font-weight:bold;cursor:pointer;margin-top:10px;box-shadow:0 5px 20px #e78aaa}
 #main{display:none}
-.subtitle{color:#a01850;margin-bottom:15px;font-style:italic}
+.subtitle{color:#a01850;font-size:14px;margin-bottom:10px;font-style:italic}
 .photo{position:relative;width:100%;overflow:hidden;border-radius:20px;border:5px solid white;box-shadow:0 5px 20px #e69ab5;cursor:pointer;touch-action:manipulation;user-select:none}
 .photo img{display:block;width:100%;height:auto}
-.overlay{position:absolute;inset:0;background:#5c0027e6;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px;color:white;opacity:0;visibility:hidden;transition:opacity .6s}
+.overlay{position:absolute;inset:0;background:#5c0027e6;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;color:white;opacity:0;visibility:hidden;transition:opacity .6s}
 .overlay.show{opacity:1;visibility:visible}
-.overlay h2{color:#ffb6d0;font-size:29px;margin-bottom:20px}
-.overlay p{font-size:21px;line-height:1.7}
-.hint{color:#a01850;font-size:14px;margin:17px 0}
-.footer{color:#a01850;font-style:italic;margin-top:15px}
-.music-button{background:#b01856;color:white;border:0;border-radius:30px;padding:12px 22px;cursor:pointer;margin:8px;font-size:14px}
+.overlay h2{color:#ffb6d0;font-size:22px;margin-bottom:12px}
+.overlay p{font-size:16px;line-height:1.5}
+.hint{color:#a01850;font-size:11px;margin:10px 0;text-wrap:balance}
+.footer{color:#a01850;font-size:13px;font-style:italic;margin-top:6px}
+.music-button{background:#b01856;color:white;border:0;border-radius:30px;padding:9px 18px;cursor:pointer;margin:6px;font-size:13px}
 .song{margin-top:4px;border-radius:16px;overflow:hidden;line-height:0}
-.song iframe{width:100%;height:220px;border:0}
+.song iframe{width:100%;height:200px;border:0}
 .heart{position:fixed;bottom:-40px;z-index:10;pointer-events:none;animation:floatUp 5s linear forwards}
 @keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
 .rose{position:fixed;top:-40px;z-index:1;pointer-events:none;animation:falling 7s linear forwards}
 @keyframes falling{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
-@media(max-width:400px){.overlay h2{font-size:23px}.overlay p{font-size:17px}}
 </style>
 </head>
 <body>
